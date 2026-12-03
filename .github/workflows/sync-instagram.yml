@@ -14,18 +14,35 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      # Until the INSTAGRAM_ACCESS_TOKEN secret is added, skip quietly instead of
+      # failing every week. A token that exists but is expired still fails.
+      - name: Check for Instagram token
+        id: token
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          if [ -n "$INSTAGRAM_ACCESS_TOKEN" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::INSTAGRAM_ACCESS_TOKEN is not set yet, so the sync was skipped. See README > Instagram photo sync."
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.token.outputs.present == 'true'
 
       - uses: actions/setup-node@v4
+        if: steps.token.outputs.present == 'true'
         with:
           node-version: 20
 
       - name: Fetch latest photos from Instagram
+        if: steps.token.outputs.present == 'true'
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
         run: node scripts/sync-instagram.mjs
 
       - name: Commit updated photos, if any
+        if: steps.token.outputs.present == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

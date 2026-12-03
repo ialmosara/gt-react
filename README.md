@@ -232,6 +232,9 @@ to a friendly "coming soon" placeholder grid until the first sync runs.
 3. In the GitHub repo's settings: Settings → Secrets and variables → Actions, add a secret named
    `INSTAGRAM_ACCESS_TOKEN` with that token.
 
+Until that secret exists, each scheduled run skips itself (it shows as successful, with a "sync was skipped"
+notice).
+
 That's it — the workflow will run automatically every Monday, or you can trigger it manually anytime from the
 Actions tab ("Run workflow"). To change the cadence, edit the `cron` line in the workflow file.
 
