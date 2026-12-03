@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/optimize-images.mjs",
     "preview": "vite preview",
     "sync:instagram": "node scripts/sync-instagram.mjs"
   },
@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",
+    "sharp": "^0.35.6",
     "vite": "^5.4.8"
   }
 }

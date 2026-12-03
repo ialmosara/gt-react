@@ -7,8 +7,8 @@ export const primaryNav = [
   { label: 'Where We Work', to: '/where-we-work' },
   { label: 'Leadership & Governance', to: '/leadership' },
   { label: 'News & Events', to: '/news' },
-  { label: 'Give', to: '/give' },
 ];
+// "Give" is not listed here: the header's gold Donate button opens /give.
 
 export const footerColumns = [
   {

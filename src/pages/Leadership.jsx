@@ -2,67 +2,11 @@ import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
 import PhotoPlaceholder from '../components/PhotoPlaceholder.jsx';
 import SectionHead from '../components/SectionHead.jsx';
+import { board, leadershipUnits } from '../content/index.js';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 
-// Board roster effective January 1, 2027, as provided by the founder (Oct 2026).
-// His rule: always show full name, current affiliation, and state.
-const board = [
-  { name: 'Dr. Brian Rothschild', title: 'Chair, Board of Directors · Stevens Institute of Technology · New York' },
-  { name: 'Prof. Robin Cook', title: 'Board Vice Chair · University of the District of Columbia · Washington, DC' },
-  { name: 'Dr. Shanté Bassett', title: 'Board Treasurer · Rapha Mind & Body, LLC · Connecticut' },
-  { name: 'Mr. Jonathan Santos Ramos', title: 'Board Secretary · Care For the Homeless NYC · New York' },
-  { name: 'Dr. Elvin T. Ramos', title: 'Founder & Head of Global Network · De Anza College · California' },
-  { name: 'Dr. Jeffrey Acido', title: 'Executive Director & Chief Institute Officer · University of Hawaii, Leeward CC · Hawaii', photo: '/images/people/jeffrey-acido.jpg' },
-  { name: 'Dr. Richard Zalman', title: 'Chair of Commission, GT Foundation · Univ. of the District of Columbia · New Jersey' },
-  { name: 'Dr. Christian Aguiar', title: 'University of the District of Columbia · Washington, DC', photo: '/images/people/christian-aguiar.jpg' },
-  { name: 'Ms. Coco-Nicole Banks', title: 'Advanced Energy United · California' },
-  { name: 'Prof. Vivian Bejarin', title: 'De Anza College · California' },
-  { name: 'Ms. Divina Grace Dayrit', title: 'Ernst & Young · Maryland', photo: '/images/people/divina-grace-dayrit.jpg' },
-  { name: 'Ms. Nicole Trevena Flores', title: 'Southeastern Community College · Arkansas' },
-  { name: 'Prof. Gary Greaves', title: 'CUNY Guttman Community College · New York' },
-  { name: 'Ms. Jophrane Ligonde', title: 'NYC Department of Education · New York' },
-  { name: 'Ms. Nadia Mundle', title: "Mundle's Income Tax & Accounting Services Corp. · New York" },
-  { name: 'Ms. Lydia Nylander', title: 'Amalgamated Bank · Maryland' },
-  { name: 'Ms. Pepper Reed', title: 'United States Tax Court · Washington, DC' },
-  { name: 'Ms. Hilda Risi', title: 'Community Leader & Retired Teacher · New Jersey' },
-  { name: 'Mr. Map Shen', title: 'Tradeweb · New York' },
-  { name: 'Ms. Carolyn Todd', title: 'LaGuardia Community College, CUNY · New York', photo: '/images/people/carolyn-todd.jpg' },
-  { name: 'Ms. Lauren Tomlinson', title: 'The New School University · New York', photo: '/images/people/lauren-tomlinson.jpg' },
-];
-
-// Leadership is organized by entity: the GT Academy, the GT Institute, and the GT Foundation.
-const units = [
-  {
-    heading: 'GT Academy — Executive Leadership Team',
-    people: [
-      { name: 'Ms. Latosha Baldwin', title: '5th President & CEO · Maryland', photo: '/images/people/latosha-baldwin.jpg' },
-      { name: 'Haronid "Yogi" Javier', title: 'Chief Operations Officer' },
-      { name: 'Clarissa Palomar', title: 'Social Media Officer' },
-      { name: 'Lenora Easter, Esq., J.D.', title: 'Chief Legal Counsel' },
-      { name: 'Daniel Zapien', title: 'Director of Productions' },
-    ],
-  },
-  {
-    heading: 'GT Academy — Leadership',
-    people: [
-      { name: 'Denica Kelly', title: 'Chair' },
-      { name: 'Chantelle Etienne', title: 'Co-Chair' },
-      { name: 'Dr. Marcela Murillo', title: 'Co-Chair' },
-    ],
-  },
-  {
-    heading: 'GT Institute for Sustainability & Social Mobility',
-    people: [
-      { name: 'Dr. Jeffrey Acido', title: 'Executive Director & Chief Institute Officer', photo: '/images/people/jeffrey-acido.jpg' },
-      { name: 'Ms. Javette Johnson', title: 'Ambassador' },
-      { name: 'Prof. Vivian Bejarin', title: 'Ambassador' },
-    ],
-  },
-  {
-    heading: 'GT Foundation',
-    people: [{ name: 'Dr. Richard Zalman', title: 'Chair of Commission, GT Foundation' }],
-  },
-];
+// The board and leadership rosters live in src/content/people.json (editable in
+// Pages CMS). The founder's rule: always show full name, affiliation, and state.
 
 const network = [
   { name: 'Advisors', desc: 'Subject-matter experts who guide strategy across the ecosystem.' },
@@ -101,6 +45,7 @@ export default function Leadership() {
         eyebrow="Leadership & Governance"
         title="The people and structure behind Global Tassels."
         lede="As Global Tassels has grown from a scholarship fund into a global ecosystem, so has the governance behind it. This page is where that accountability lives."
+        photoSlot="headers.leadership"
         photoLabel="Photo — board meeting"
         photoAria="Global Tassels board and staff at a leadership meeting"
       />
@@ -108,7 +53,7 @@ export default function Leadership() {
       {/* BOARD OF DIRECTORS */}
       <section id="board">
         <div className="wrap">
-          <SectionHead center eyebrow="Board of Directors" title="21 volunteers governing Global Tassels.">
+          <SectionHead center eyebrow="Board of Directors" title={`${board.length} volunteers governing Global Tassels.`}>
             The Board of Directors for 2027.
           </SectionHead>
           <div className="people-grid">
@@ -127,7 +72,7 @@ export default function Leadership() {
       <section className="ecosystem" id="executive">
         <div className="wrap">
           <SectionHead center eyebrow="Executive Leadership" title="Who runs Global Tassels day to day." />
-          {units.map((unit) => (
+          {leadershipUnits.map((unit) => (
             <div key={unit.heading} style={{ marginBottom: 48 }}>
               <p className="eyebrow" style={{ textAlign: 'center', marginBottom: 22 }}>{unit.heading}</p>
               <div className="people-grid cols-3" style={{ maxWidth: 860, margin: '0 auto' }}>
@@ -148,7 +93,7 @@ export default function Leadership() {
       <section id="founder">
         <div className="wrap">
           <div className="split reverse">
-            <PhotoPlaceholder aria="Portrait of Dr. Elvin T. Ramos, founder of Global Tassels" label="Photo — Dr. Elvin T. Ramos" />
+            <PhotoPlaceholder slot="founder.portrait" aria="Portrait of Dr. Elvin T. Ramos, founder of Global Tassels" label="Photo — Dr. Elvin T. Ramos" />
             <div>
               <p className="eyebrow">Founder</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.2rem)' }}>

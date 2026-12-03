@@ -80,6 +80,7 @@ export default function Recruitment() {
         eyebrow="Global Recruitment"
         title="Nominate a student leader."
         lede="Global Tassels awards full college scholarships to high-achieving young leaders who show exceptional promise but need financial support to pursue higher education."
+        photoSlot="headers.recruitment"
         photoLabel="Photo — recruitment interviews"
         photoAria="Global Tassels team members interviewing a student during global recruitment"
       />
@@ -88,7 +89,7 @@ export default function Recruitment() {
       <section id="process">
         <div className="wrap">
           <div className="split">
-            <PhotoPlaceholder aria="Global Tassels delegation interviewing prospective Student Leaders" label="Photo — recruitment interviews" />
+            <PhotoPlaceholder slot="recruitment.interviews" aria="Global Tassels delegation interviewing prospective Student Leaders" label="Photo — recruitment interviews" />
             <div>
               <p className="eyebrow">How selection works</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>

@@ -1,0 +1,274 @@
+# Pages CMS configuration (https://pagescms.org): the editing screen for the team.
+# How to use it: docs/handoff-guide.md
+#
+# Each "content" entry edits one JSON file in src/content/. Saving in Pages CMS
+# commits to GitHub, and Netlify then publishes the change (15 credits each).
+
+media:
+  - name: photos
+    label: Photos
+    input: public/images/uploads
+    output: /images/uploads
+    # No HEIC (iPhone default) because most browsers can't display it.
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: news
+    label: News
+    type: file
+    path: src/content/news.json
+    list: true
+    operations: { delete: false }
+    fields:
+      - { name: title, label: "Headline", type: string, required: true }
+      - { name: blurb, label: "Summary (1 to 3 sentences)", type: text, required: true }
+      - { name: cat, label: "Category", type: string, required: true, description: "For example: Gala, Global Recruitment, Announcements" }
+      - { name: date, label: "Date as shown on the site", type: string, required: true, description: "For example: January 2027" }
+      - { name: sortDate, label: "Date used for ordering (newest shows first)", type: date, required: true, options: { format: "yyyy-MM-dd" } }
+      - { name: image, label: "Photo", type: image }
+      - { name: imageAlt, label: "Describe the photo (for screen readers)", type: string }
+
+  - name: events
+    label: Events
+    type: file
+    path: src/content/events.json
+    list: true
+    operations: { delete: false }
+    fields:
+      - { name: title, label: "Event name", type: string, required: true }
+      - { name: date, label: "Event date", type: date, required: true, options: { format: "yyyy-MM-dd" }, description: "Past events drop off the site on their own" }
+      - { name: location, label: "Venue and city", type: string }
+      - { name: description, label: "Details", type: text }
+
+  - name: people
+    label: Board and leadership
+    type: file
+    path: src/content/people.json
+    operations: { delete: false }
+    fields:
+      - name: board
+        label: "Board of Directors"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Full name", type: string, required: true }
+          - { name: title, label: "Role · Affiliation · State", type: string, required: true, description: "Separate the parts with  ·  (for example: Board Member · University name · Hawaii)" }
+          - { name: photo, label: "Headshot", type: image, description: "Square photo, at least 600 x 600" }
+      - name: executive
+        label: "Academy: executive leadership team"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Full name", type: string, required: true }
+          - { name: title, label: "Role · Affiliation · State", type: string, required: true, description: "Separate the parts with  ·  (for example: Board Member · University name · Hawaii)" }
+          - { name: photo, label: "Headshot", type: image, description: "Square photo, at least 600 x 600" }
+      - name: academyLeadership
+        label: "Academy: leadership"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Full name", type: string, required: true }
+          - { name: title, label: "Role · Affiliation · State", type: string, required: true, description: "Separate the parts with  ·  (for example: Board Member · University name · Hawaii)" }
+          - { name: photo, label: "Headshot", type: image, description: "Square photo, at least 600 x 600" }
+      - name: institute
+        label: "Institute"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Full name", type: string, required: true }
+          - { name: title, label: "Role · Affiliation · State", type: string, required: true, description: "Separate the parts with  ·  (for example: Board Member · University name · Hawaii)" }
+          - { name: photo, label: "Headshot", type: image, description: "Square photo, at least 600 x 600" }
+      - name: foundation
+        label: "Foundation"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Full name", type: string, required: true }
+          - { name: title, label: "Role · Affiliation · State", type: string, required: true, description: "Separate the parts with  ·  (for example: Board Member · University name · Hawaii)" }
+          - { name: photo, label: "Headshot", type: image, description: "Square photo, at least 600 x 600" }
+
+  - name: photos
+    label: Page photos
+    type: file
+    path: src/content/photos.json
+    operations: { delete: false }
+    fields:
+      - name: headers
+        label: "Page banners (wide photos)"
+        type: object
+        fields:
+          - { name: home, label: "Home", type: image }
+          - { name: about, label: "About", type: image }
+          - { name: ecosystem, label: "Our Ecosystem", type: image }
+          - { name: academy, label: "Academy", type: image }
+          - { name: foundation, label: "Foundation", type: image }
+          - { name: institute, label: "Institute", type: image }
+          - { name: whereWeWork, label: "Where We Work", type: image }
+          - { name: leadership, label: "Leadership & Governance", type: image }
+          - { name: impact, label: "Our Impact", type: image }
+          - { name: news, label: "News & Events", type: image }
+          - { name: gala, label: "Founder’s Gala", type: image }
+          - { name: give, label: "Give", type: image }
+          - { name: recruitment, label: "Recruitment and Nominations", type: image }
+          - { name: getInvolved, label: "Get Involved", type: image }
+          - { name: contact, label: "Contact", type: image }
+      - name: founder
+        label: "Founder"
+        type: object
+        fields:
+          - { name: portrait, label: "Portrait of Dr. Ramos", type: image }
+      - name: home
+        label: "Home page"
+        type: object
+        fields:
+          - { name: mentoring, label: "Mentoring session", type: image }
+          - { name: campus, label: "Academy / campus life", type: image }
+          - { name: partners, label: "Foundation / partner reception", type: image }
+          - { name: institute, label: "Institute convening", type: image }
+          - { name: community, label: "Community service day", type: image }
+          - { name: gala, label: "Gala", type: image }
+      - name: about
+        label: "About page"
+        type: object
+        fields:
+          - { name: firstCohort, label: "First scholarship cohort", type: image }
+      - name: ecosystem
+        label: "Our Ecosystem page"
+        type: object
+        fields:
+          - { name: campus, label: "Academy / campus life", type: image }
+          - { name: partners, label: "Foundation / partner reception", type: image }
+          - { name: institute, label: "Institute convening", type: image }
+      - name: academy
+        label: "Academy page"
+        type: object
+        fields:
+          - { name: scholar, label: "Scholar on campus", type: image }
+      - name: foundation
+        label: "Foundation page"
+        type: object
+        fields:
+          - { name: reception, label: "Donor reception", type: image }
+      - name: institute
+        label: "Institute page"
+        type: object
+        fields:
+          - { name: team, label: "Institute team", type: image }
+      - name: recruitment
+        label: "Recruitment page"
+        type: object
+        fields:
+          - { name: interviews, label: "Recruitment interviews", type: image }
+      - name: impact
+        label: "Our Impact page"
+        type: object
+        fields:
+          - { name: scholars, label: "Current scholars", type: image }
+          - { name: alumni, label: "Alumni mentorship", type: image }
+          - { name: community, label: "Community service day", type: image }
+      - name: give
+        label: "Give page"
+        type: object
+        fields:
+          - { name: scholar, label: "Scholar on campus", type: image }
+          - { name: workshop, label: "Leadership workshop", type: image }
+          - { name: convening, label: "Institute convening", type: image }
+          - { name: sponsors, label: "Sponsor recognition", type: image }
+      - name: getInvolved
+        label: "Get Involved page"
+        type: object
+        fields:
+          - { name: volunteers, label: "Volunteers", type: image }
+          - { name: mentor, label: "Mentor with a Student Leader", type: image }
+          - { name: runner, label: "GT Runner", type: image }
+      - name: story
+        label: "Featured story"
+        type: object
+        fields:
+          - { name: karen, label: "Karen Gutiérrez", type: image }
+      - name: gala
+        label: "Founder’s Gala page"
+        type: object
+        fields:
+          - { name: about, label: "Gala group photo", type: image }
+          - { name: honorees, label: "Honorees graphic", type: image }
+          - name: gallery
+            label: "Photo gallery (past galas)"
+            type: image
+            options:
+              multiple: { max: 12 }
+      - name: countries
+        label: "Country pages"
+        type: object
+        fields:
+          - name: cambodia
+            label: "Cambodia"
+            type: object
+            fields:
+              - { name: header, label: "Banner (wide photo)", type: image }
+              - { name: students, label: "Student Leaders (tall photo)", type: image }
+              - name: gallery
+                label: "Photo gallery"
+                type: image
+                options:
+                  multiple: { max: 12 }
+          - name: colombia
+            label: "Colombia"
+            type: object
+            fields:
+              - { name: header, label: "Banner (wide photo)", type: image }
+              - { name: students, label: "Student Leaders (tall photo)", type: image }
+              - name: gallery
+                label: "Photo gallery"
+                type: image
+                options:
+                  multiple: { max: 12 }
+          - name: india
+            label: "India"
+            type: object
+            fields:
+              - { name: header, label: "Banner (wide photo)", type: image }
+              - { name: students, label: "Student Leaders (tall photo)", type: image }
+              - name: gallery
+                label: "Photo gallery"
+                type: image
+                options:
+                  multiple: { max: 12 }
+          - name: jamaica
+            label: "Jamaica"
+            type: object
+            fields:
+              - { name: header, label: "Banner (wide photo)", type: image }
+              - { name: students, label: "Student Leaders (tall photo)", type: image }
+              - name: gallery
+                label: "Photo gallery"
+                type: image
+                options:
+                  multiple: { max: 12 }
+          - name: kenya
+            label: "Kenya"
+            type: object
+            fields:
+              - { name: header, label: "Banner (wide photo)", type: image }
+              - { name: students, label: "Student Leaders (tall photo)", type: image }
+              - name: gallery
+                label: "Photo gallery"
+                type: image
+                options:
+                  multiple: { max: 12 }
+          - name: philippines
+            label: "Philippines"
+            type: object
+            fields:
+              - { name: header, label: "Banner (wide photo)", type: image }
+              - { name: students, label: "Student Leaders (tall photo)", type: image }
+              - name: gallery
+                label: "Photo gallery"
+                type: image
+                options:
+                  multiple: { max: 12 }

@@ -28,6 +28,7 @@ export default function Contact() {
         eyebrow="Contact"
         title="Get in touch."
         lede="Questions, nominations, press requests, or ideas — we'd love to hear from you."
+        photoSlot="headers.contact"
         photoLabel="Photo — the Global Tassels team"
         photoAria="Members of the Global Tassels team together"
       />

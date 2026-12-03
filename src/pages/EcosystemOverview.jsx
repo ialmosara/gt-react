@@ -15,6 +15,7 @@ export default function EcosystemOverview() {
         eyebrow="Our Ecosystem"
         title="One mission. A global ecosystem."
         lede="Global Tassels advances its mission through three interconnected areas — each with its own focus, working toward the same outcome."
+        photoSlot="headers.ecosystem"
         photoLabel="Photo — GT Academy, Foundation & Institute"
         photoAria="A collage representing the three pillars of the Global Tassels ecosystem"
       />
@@ -28,7 +29,7 @@ export default function EcosystemOverview() {
 
           <div className="eco-grid">
             <article className="eco-card academy">
-              <PhotoPlaceholder aria="Students at a university campus" label="Photo — campus life" />
+              <PhotoPlaceholder slot="ecosystem.campus" aria="Students at a university campus" label="Photo — campus life" />
               <div className="body">
                 <p className="kicker">GT Academy</p>
                 <h3>Education, at the center</h3>
@@ -44,7 +45,7 @@ export default function EcosystemOverview() {
             </article>
 
             <article className="eco-card foundation">
-              <PhotoPlaceholder aria="Donors and partners gathered at a Global Tassels event" label="Photo — partner reception" />
+              <PhotoPlaceholder slot="ecosystem.partners" aria="Donors and partners gathered at a Global Tassels event" label="Photo — partner reception" />
               <div className="body">
                 <p className="kicker">GT Foundation</p>
                 <h3>Fueling what&rsquo;s possible</h3>
@@ -60,7 +61,7 @@ export default function EcosystemOverview() {
             </article>
 
             <article className="eco-card institute">
-              <PhotoPlaceholder aria="Researchers and faculty at an international convening" label="Photo — institute convening" />
+              <PhotoPlaceholder slot="ecosystem.institute" aria="Researchers and faculty at an international convening" label="Photo — institute convening" />
               <div className="body">
                 <p className="kicker">GT Institute for Sustainability &amp; Social Mobility</p>
                 <h3>Research into action</h3>

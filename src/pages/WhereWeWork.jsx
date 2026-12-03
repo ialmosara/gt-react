@@ -17,6 +17,7 @@ export default function WhereWeWork() {
         eyebrow="Where We Work"
         title="Our global community"
         lede="We work alongside students, alumni, and community partners in six countries — and this page is built so a seventh is just one more entry, not a redesign."
+        photoSlot="headers.whereWeWork"
         photoLabel="Photo — GT country delegation"
         photoAria="Global Tassels staff and students representing several partner countries"
       />
@@ -31,7 +32,7 @@ export default function WhereWeWork() {
           <div className="country-grid">
             {countries.map((c) => (
               <Link className="country-card" to={`/where-we-work/${c.slug}`} key={c.slug}>
-                <PhotoPlaceholder aria={`Photo of Global Tassels students and partners in ${c.name}`} label={c.heroTag} />
+                <PhotoPlaceholder slot={`countries.${c.slug}.header`} aria={`Photo of Global Tassels students and partners in ${c.name}`} label={c.heroTag} />
                 <div className="body">
                   <h3>{c.name}</h3>
                   <p>{c.summary}</p>

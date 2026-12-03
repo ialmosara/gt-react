@@ -11,7 +11,7 @@ export default function StoryFeature() {
     <>
       <div className="split">
         <PhotoPlaceholder
-          src="/images/people/karen-gutierrez.jpg"
+          slot="story.karen"
           aria="Karen Gutiérrez, a Global Tassels Student Leader from Colombia"
           style={{ aspectRatio: '1 / 1', maxWidth: 420 }}
         />

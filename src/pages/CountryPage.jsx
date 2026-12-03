@@ -3,6 +3,7 @@ import PageHero from '../components/PageHero.jsx';
 import PhotoPlaceholder from '../components/PhotoPlaceholder.jsx';
 import SectionHead from '../components/SectionHead.jsx';
 import { getCountryBySlug, sharedPrograms } from '../data/countries.js';
+import { getPhotoList } from '../content/index.js';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 
 export default function CountryPage() {
@@ -29,10 +30,11 @@ export default function CountryPage() {
   }
 
   const { name, summary, heroTag, timeline, gallery } = country;
+  const uploads = getPhotoList(`countries.${slug}.gallery`);
 
   return (
     <>
-      <PageHero eyebrow="Where We Work" title={name} lede={summary} photoLabel={heroTag} photoAria={`Global Tassels students and partners in ${name}`} />
+      <PageHero eyebrow="Where We Work" title={name} lede={summary} photoSlot={`countries.${slug}.header`} photoLabel={heroTag} photoAria={`Global Tassels students and partners in ${name}`} />
 
       <section className="ecosystem" id="history">
         <div className="wrap">
@@ -51,7 +53,7 @@ export default function CountryPage() {
                 ))}
               </div>
             </div>
-            <PhotoPlaceholder aria={`Global Tassels Student Leaders in ${name}`} label={`Photo — Student Leaders, ${name}`} style={{ aspectRatio: '4/5' }} />
+            <PhotoPlaceholder slot={`countries.${slug}.students`} aria={`Global Tassels Student Leaders in ${name}`} label={`Photo — Student Leaders, ${name}`} style={{ aspectRatio: '4/5' }} />
           </div>
         </div>
       </section>
@@ -80,9 +82,9 @@ export default function CountryPage() {
         <div className="wrap">
           <SectionHead eyebrow="Photo Gallery" title={`Global Tassels in ${name}.`} />
           <div className="gallery-grid">
-            {gallery.map((label) => (
-              <PhotoPlaceholder key={label} aria={`${label}, ${name}`} label={label} />
-            ))}
+            {uploads.length > 0
+              ? uploads.map((src) => <PhotoPlaceholder key={src} src={src} aria={`Global Tassels in ${name}`} />)
+              : gallery.map((label) => <PhotoPlaceholder key={label} aria={`${label}, ${name}`} label={label} />)}
           </div>
         </div>
       </section>

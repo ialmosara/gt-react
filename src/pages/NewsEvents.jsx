@@ -5,7 +5,7 @@ import StoryFeature from '../components/StoryFeature.jsx';
 import SectionHead from '../components/SectionHead.jsx';
 import NewsletterForm from '../components/NewsletterForm.jsx';
 import InstagramFeed from '../components/InstagramFeed.jsx';
-import { newsItems } from '../data/news.js';
+import { newsItems, upcomingEvents } from '../content/index.js';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 
 function DocIcon() {
@@ -17,17 +17,8 @@ function DocIcon() {
   );
 }
 
-const events = [
-  {
-    month: 'May',
-    day: '15',
-    title: "13th Annual Founder's Gala",
-    meta: 'The Terra, San Francisco, CA',
-    desc: 'Theme: “Community and Togetherness Matter Most.” Ticket and sponsorship details will be announced soon.',
-  },
-];
-
 export default function NewsEvents() {
+  const events = upcomingEvents();
   useDocumentTitle(
     'News & Events',
     'The latest from Global Tassels: the 13th Annual Founder’s Gala, recruitment visits, annual reports, and upcoming events.'
@@ -38,6 +29,7 @@ export default function NewsEvents() {
         eyebrow="News & Events"
         title="What's happening at Global Tassels."
         lede="Updates from six countries, one ecosystem — new research, upcoming convenings, and the stories behind the numbers."
+        photoSlot="headers.news"
         photoLabel="Photo — GT delegation trip"
         photoAria="Global Tassels staff and partners on a country visit"
       />
@@ -49,7 +41,7 @@ export default function NewsEvents() {
           <div className="news-grid">
             {newsItems.map((n) => (
               <article className="news-card" key={n.title}>
-                <PhotoPlaceholder aria={n.photo} />
+                <PhotoPlaceholder src={n.image} aria={n.imageAlt || n.title} />
                 <div className="body">
                   <span className="meta">
                     <span className="cat">{n.cat}</span> &middot; {n.date}
@@ -70,16 +62,17 @@ export default function NewsEvents() {
             More dates will be posted here as they&rsquo;re confirmed.
           </SectionHead>
           <div className="event-list" style={{ maxWidth: 760, margin: '0 auto' }}>
+            {events.length === 0 && <p style={{ textAlign: 'center' }}>New dates will be announced soon.</p>}
             {events.map((e) => (
-              <div className="event-item" key={e.title}>
+              <div className="event-item" key={e.date + e.title}>
                 <div className="event-date">
                   <span className="month">{e.month}</span>
                   <span className="day">{e.day}</span>
                 </div>
                 <div className="body">
                   <h3>{e.title}</h3>
-                  <p className="meta">{e.meta}</p>
-                  <p className="desc">{e.desc}</p>
+                  <p className="meta">{e.location}</p>
+                  <p className="desc">{e.description}</p>
                 </div>
               </div>
             ))}

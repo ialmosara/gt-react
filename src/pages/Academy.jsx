@@ -16,6 +16,7 @@ export default function Academy() {
         eyebrow="GT Academy"
         title="Education, scholarships, and leadership at the center."
         lede="GT Academy is the heart of the original Global Tassels mission — scholarships, leadership development, and a lasting commitment to student success."
+        photoSlot="headers.academy"
         photoLabel="Photo — GT Academy scholars"
         photoAria="Global Tassels scholarship students on a university campus"
       />
@@ -23,7 +24,7 @@ export default function Academy() {
       <section>
         <div className="wrap">
           <div className="split">
-            <PhotoPlaceholder aria="A Global Tassels scholar studying on campus" label="Photo — scholar on campus" />
+            <PhotoPlaceholder slot="academy.scholar" aria="A Global Tassels scholar studying on campus" label="Photo — scholar on campus" />
             <div>
               <p className="eyebrow">What the Academy does</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>

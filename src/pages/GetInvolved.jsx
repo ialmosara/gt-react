@@ -25,6 +25,7 @@ export default function GetInvolved() {
         eyebrow="Get Involved"
         title="There's a place for you here."
         lede="Teaming with local community organizations is our top priority. Whether you have an hour, a profession, or an organization to bring, there's a way to help students become leaders for their communities."
+        photoSlot="headers.getInvolved"
         photoLabel="Photo — volunteers and Student Leaders"
         photoAria="Global Tassels volunteers and Student Leaders working together on a community project"
       />
@@ -33,7 +34,7 @@ export default function GetInvolved() {
       <section id="volunteer">
         <div className="wrap">
           <div className="split">
-            <PhotoPlaceholder aria="Global Tassels volunteers at an event" label="Photo — GT volunteers" />
+            <PhotoPlaceholder slot="getInvolved.volunteers" aria="Global Tassels volunteers at an event" label="Photo — GT volunteers" />
             <div>
               <p className="eyebrow">Volunteer</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>Put your time where your beliefs are.</h2>
@@ -59,7 +60,7 @@ export default function GetInvolved() {
       <section className="ecosystem" id="mentoring">
         <div className="wrap">
           <div className="split reverse">
-            <PhotoPlaceholder aria="A Global Tassels mentor with a Student Leader" label="Photo — mentor and Student Leader" />
+            <PhotoPlaceholder slot="getInvolved.mentor" aria="A Global Tassels mentor with a Student Leader" label="Photo — mentor and Student Leader" />
             <div>
               <p className="eyebrow">Mentoring</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>A coaching relationship that lasts.</h2>
@@ -148,7 +149,7 @@ export default function GetInvolved() {
       <section id="runner">
         <div className="wrap">
           <div className="split">
-            <PhotoPlaceholder aria="A Global Tassels GT Runner at a race" label="Photo — GT Runner" />
+            <PhotoPlaceholder slot="getInvolved.runner" aria="A Global Tassels GT Runner at a race" label="Photo — GT Runner" />
             <div>
               <p className="eyebrow">GT Runner</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>Every run has a purpose.</h2>

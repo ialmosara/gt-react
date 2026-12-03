@@ -4,17 +4,23 @@ import StoryFeature from '../components/StoryFeature.jsx';
 import SectionHead from '../components/SectionHead.jsx';
 import MetricCounter from '../components/MetricCounter.jsx';
 import NewsletterForm from '../components/NewsletterForm.jsx';
-import { newsItems } from '../data/news.js';
 import { countries } from '../data/countries.js';
+import { getPhoto, newsItems } from '../content/index.js';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 
 export default function Home() {
+  const heroPhoto = getPhoto('headers.home');
   useDocumentTitle();
   return (
     <>
       {/* ============ HERO ============ */}
       <section className="hero" id="top">
-        <div className="hero-photo" role="img" aria-label="Global Tassels students in graduation regalia celebrating together"></div>
+        <div
+          className={`hero-photo ${heroPhoto ? 'has-image' : ''}`}
+          style={heroPhoto ? { '--hero-image': `url("${heroPhoto}")` } : undefined}
+          role="img"
+          aria-label="Global Tassels students in graduation regalia celebrating together"
+        ></div>
         <div className="hero-inner">
           <p className="eyebrow on-dark">Global Tassels</p>
           <h1>Education creates opportunity. Leadership creates change.</h1>
@@ -34,14 +40,14 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <p className="hero-tag">Photo &mdash; GT students at commencement</p>
+        {!heroPhoto && <p className="hero-tag">Photo &mdash; GT students at commencement</p>}
       </section>
 
       {/* ============ WHO WE ARE ============ */}
       <section id="who-we-are">
         <div className="wrap">
           <div className="split">
-            <PhotoPlaceholder aria="A Global Tassels mentor working with a young student on schoolwork" label="Photo — mentoring session, Philippines" />
+            <PhotoPlaceholder slot="home.mentoring" aria="A Global Tassels mentor working with a young student on schoolwork" label="Photo — mentoring session, Philippines" />
             <div>
               <p className="eyebrow">Who We Are</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>
@@ -97,7 +103,7 @@ export default function Home() {
 
           <div className="eco-grid">
             <article className="eco-card academy">
-              <PhotoPlaceholder aria="Students at a university campus" label="Photo — campus life" />
+              <PhotoPlaceholder slot="home.campus" aria="Students at a university campus" label="Photo — campus life" />
               <div className="body">
                 <p className="kicker">GT Academy</p>
                 <h3>Education, at the center</h3>
@@ -113,7 +119,7 @@ export default function Home() {
             </article>
 
             <article className="eco-card foundation">
-              <PhotoPlaceholder aria="Donors and partners gathered at a Global Tassels event" label="Photo — partner reception" />
+              <PhotoPlaceholder slot="home.partners" aria="Donors and partners gathered at a Global Tassels event" label="Photo — partner reception" />
               <div className="body">
                 <p className="kicker">GT Foundation</p>
                 <h3>Fueling what&rsquo;s possible</h3>
@@ -129,7 +135,7 @@ export default function Home() {
             </article>
 
             <article className="eco-card institute">
-              <PhotoPlaceholder aria="Researchers and faculty at an international convening" label="Photo — institute convening" />
+              <PhotoPlaceholder slot="home.institute" aria="Researchers and faculty at an international convening" label="Photo — institute convening" />
               <div className="body">
                 <p className="kicker">GT Institute for Sustainability &amp; Social Mobility</p>
                 <h3>Research into action</h3>
@@ -209,7 +215,7 @@ export default function Home() {
                 Discover 360 Impact &rarr;
               </Link>
             </div>
-            <PhotoPlaceholder
+            <PhotoPlaceholder slot="home.community"
               style={{ aspectRatio: '4/3' }}
               aria="Global Tassels students engaged in community service"
               label="Photo — community service day"
@@ -288,7 +294,7 @@ export default function Home() {
           <div className="news-grid">
             {newsItems.slice(0, 3).map((n) => (
               <article className="news-card" key={n.title}>
-                <PhotoPlaceholder aria={n.photo} />
+                <PhotoPlaceholder src={n.image} aria={n.imageAlt || n.title} />
                 <div className="body">
                   <span className="meta">
                     <span className="cat">{n.cat}</span> &middot; {n.date}
@@ -337,7 +343,7 @@ export default function Home() {
               <Link to="/gala#gallery">Gala Gallery</Link>
             </div>
           </div>
-          <PhotoPlaceholder aria="Photo of last year's Founder's Gala ballroom" label="Photo — 2026 Gala" />
+          <PhotoPlaceholder slot="home.gala" aria="Photo of last year's Founder's Gala ballroom" label="Photo — 2026 Gala" />
         </div>
       </section>
 

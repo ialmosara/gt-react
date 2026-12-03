@@ -46,6 +46,7 @@ export default function About() {
         eyebrow="About Global Tassels"
         title="How a scholarship fund became a global ecosystem."
         lede="The mission hasn't changed since day one — expand access to higher education and develop the leaders who put it to work at home. What's grown around that mission is what this page is about."
+        photoSlot="headers.about"
         photoLabel="Photo — GT delegation trip"
         photoAria="Global Tassels leadership and student delegates on a visit to a partner community"
       />
@@ -54,7 +55,7 @@ export default function About() {
       <section id="our-story">
         <div className="wrap">
           <div className="split">
-            <PhotoPlaceholder aria="Founding cohort of Global Tassels scholarship students" label="Photo — the first scholarship cohort" />
+            <PhotoPlaceholder slot="about.firstCohort" aria="Founding cohort of Global Tassels scholarship students" label="Photo — the first scholarship cohort" />
             <div>
               <p className="eyebrow">Our Story</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>
@@ -138,7 +139,7 @@ export default function About() {
       <section className="ecosystem" id="founder">
         <div className="wrap">
           <div className="split reverse">
-            <PhotoPlaceholder aria="Portrait of Dr. Elvin T. Ramos, founder of Global Tassels" label="Photo — Dr. Elvin T. Ramos" />
+            <PhotoPlaceholder slot="founder.portrait" aria="Portrait of Dr. Elvin T. Ramos, founder of Global Tassels" label="Photo — Dr. Elvin T. Ramos" />
             <div>
               <p className="eyebrow">Our Founder</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>

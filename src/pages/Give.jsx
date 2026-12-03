@@ -39,6 +39,7 @@ export default function Give() {
         eyebrow="Give"
         title="Invest in opportunity."
         lede="There are many ways to support our mission — every path leads to a simple next step, and every gift is tax-deductible."
+        photoSlot="headers.give"
         photoLabel="Photo — a scholarship recipient at graduation"
         photoAria="A Global Tassels scholarship recipient celebrating at graduation"
       />
@@ -171,7 +172,7 @@ export default function Give() {
       <section id="sponsor-student">
         <div className="wrap">
           <div className="split">
-            <PhotoPlaceholder aria="A GT Academy scholar you could sponsor" label="Photo — scholar on campus" />
+            <PhotoPlaceholder slot="give.scholar" aria="A GT Academy scholar you could sponsor" label="Photo — scholar on campus" />
             <div>
               <p className="eyebrow">Sponsor a Student &middot; Scholarship Underwriting</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>Fund one scholar, start to finish.</h2>
@@ -219,7 +220,7 @@ export default function Give() {
       <section id="academy">
         <div className="wrap">
           <div className="split reverse">
-            <PhotoPlaceholder aria="GT Academy scholars in a leadership workshop" label="Photo — leadership workshop" />
+            <PhotoPlaceholder slot="give.workshop" aria="GT Academy scholars in a leadership workshop" label="Photo — leadership workshop" />
             <div>
               <p className="eyebrow">Support the Academy</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.2rem)' }}>Fund scholarships and leadership training.</h2>
@@ -239,7 +240,7 @@ export default function Give() {
       <section className="ecosystem" id="institute">
         <div className="wrap">
           <div className="split">
-            <PhotoPlaceholder aria="GT Institute researchers at a convening" label="Photo — institute convening" />
+            <PhotoPlaceholder slot="give.convening" aria="GT Institute researchers at a convening" label="Photo — institute convening" />
             <div>
               <p className="eyebrow">Support the Institute</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.2rem)' }}>Fund research and workforce pathways.</h2>
@@ -274,7 +275,7 @@ export default function Give() {
               </Link>
             </div>
           </div>
-          <PhotoPlaceholder aria="Sponsor signage at last year's Founder's Gala" label="Photo — sponsor recognition" />
+          <PhotoPlaceholder slot="give.sponsors" aria="Sponsor signage at last year's Founder's Gala" label="Photo — sponsor recognition" />
         </div>
       </section>
 

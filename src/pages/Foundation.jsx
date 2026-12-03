@@ -15,6 +15,7 @@ export default function Foundation() {
         eyebrow="GT Foundation"
         title="Fueling what's possible across the ecosystem."
         lede="The GT Foundation mobilizes the resources and relationships that sustain and expand opportunity for students around the world."
+        photoSlot="headers.foundation"
         photoLabel="Photo — Foundation partner reception"
         photoAria="Donors and partners at a Global Tassels Foundation event"
       />
@@ -22,7 +23,7 @@ export default function Foundation() {
       <section>
         <div className="wrap">
           <div className="split">
-            <PhotoPlaceholder aria="Donors and community partners at a Global Tassels reception" label="Photo — donor reception" />
+            <PhotoPlaceholder slot="foundation.reception" aria="Donors and community partners at a Global Tassels reception" label="Photo — donor reception" />
             <div>
               <p className="eyebrow">What the Foundation does</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>

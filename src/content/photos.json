@@ -1,0 +1,106 @@
+{
+  "headers": {
+    "home": "",
+    "about": "",
+    "ecosystem": "",
+    "academy": "",
+    "foundation": "",
+    "institute": "",
+    "whereWeWork": "",
+    "leadership": "",
+    "impact": "",
+    "news": "",
+    "gala": "",
+    "give": "",
+    "recruitment": "",
+    "getInvolved": "",
+    "contact": ""
+  },
+  "founder": {
+    "portrait": ""
+  },
+  "home": {
+    "mentoring": "",
+    "campus": "",
+    "partners": "",
+    "institute": "",
+    "community": "",
+    "gala": ""
+  },
+  "about": {
+    "firstCohort": ""
+  },
+  "ecosystem": {
+    "campus": "",
+    "partners": "",
+    "institute": ""
+  },
+  "academy": {
+    "scholar": ""
+  },
+  "foundation": {
+    "reception": ""
+  },
+  "institute": {
+    "team": ""
+  },
+  "recruitment": {
+    "interviews": ""
+  },
+  "impact": {
+    "scholars": "",
+    "alumni": "",
+    "community": ""
+  },
+  "give": {
+    "scholar": "",
+    "workshop": "",
+    "convening": "",
+    "sponsors": ""
+  },
+  "getInvolved": {
+    "volunteers": "",
+    "mentor": "",
+    "runner": ""
+  },
+  "story": {
+    "karen": "/images/uploads/people/karen-gutierrez.jpg"
+  },
+  "gala": {
+    "about": "/images/uploads/gala/gala-group.jpg",
+    "honorees": "/images/uploads/gala/honorees-2026.jpg",
+    "gallery": []
+  },
+  "countries": {
+    "cambodia": {
+      "header": "",
+      "students": "",
+      "gallery": []
+    },
+    "colombia": {
+      "header": "",
+      "students": "",
+      "gallery": []
+    },
+    "india": {
+      "header": "",
+      "students": "",
+      "gallery": []
+    },
+    "jamaica": {
+      "header": "",
+      "students": "",
+      "gallery": []
+    },
+    "kenya": {
+      "header": "",
+      "students": "",
+      "gallery": []
+    },
+    "philippines": {
+      "header": "",
+      "students": "",
+      "gallery": []
+    }
+  }
+}

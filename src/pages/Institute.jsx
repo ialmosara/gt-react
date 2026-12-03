@@ -15,6 +15,7 @@ export default function Institute() {
         eyebrow="GT Institute for Sustainability & Social Mobility"
         title="Launching in 2027 — research built to make opportunity last."
         lede="The Institute launches in 2027 in partnership with the Polytechnic University of the Philippines (PUP), advancing education and applied research on sustainable practices, workforce development, and social mobility."
+        photoSlot="headers.institute"
         photoLabel="Photo — GT Institute"
         photoAria="Global Tassels GT Institute team and partners"
       />
@@ -22,7 +23,7 @@ export default function Institute() {
       <section>
         <div className="wrap">
           <div className="split">
-            <PhotoPlaceholder aria="GT Institute faculty and partners working together" label="Photo — GT Institute" />
+            <PhotoPlaceholder slot="institute.team" aria="GT Institute faculty and partners working together" label="Photo — GT Institute" />
             <div>
               <p className="eyebrow">What the Institute will do</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
 import PhotoPlaceholder from '../components/PhotoPlaceholder.jsx';
+import { getPhoto, getPhotoList } from '../content/index.js';
 import SectionHead from '../components/SectionHead.jsx';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
 
@@ -78,6 +79,7 @@ const pricing2026 = [
 ];
 
 export default function Gala() {
+  const galaPhotos = getPhotoList('gala.gallery');
   useDocumentTitle(
     "Founder's Gala",
     'The 13th Annual Global Tassels Founder’s Gala — Saturday, May 15, 2027 at The Terra, San Francisco. Honorees, past galas, and how to get involved.'
@@ -88,6 +90,7 @@ export default function Gala() {
         eyebrow="The Founder's Gala"
         title="13th Annual Founder's Gala"
         lede="Saturday, May 15, 2027 · The Terra, San Francisco — our theme is “Community and Togetherness Matter Most.” Save the date."
+        photoSlot="headers.gala"
         photoLabel="Photo — Founder's Gala"
         photoAria="Guests at a past Founder's Gala"
       />
@@ -96,7 +99,7 @@ export default function Gala() {
       <section id="about">
         <div className="wrap">
           <div className="split">
-            <PhotoPlaceholder src="/images/gala/gala-group.jpg" aria="Global Tassels supporters posing together at a Founder's Gala" style={{ aspectRatio: '3 / 2' }} />
+            <PhotoPlaceholder slot="gala.about" label="Photo — Founder's Gala" aria="Global Tassels supporters posing together at a Founder's Gala" style={{ aspectRatio: '3 / 2' }} />
             <div>
               <p className="eyebrow">About the Gala</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>
@@ -192,7 +195,7 @@ export default function Gala() {
             ))}
           </div>
           <img
-            src="/images/gala/honorees-2026.jpg"
+            src={getPhoto('gala.honorees') || '/images/uploads/gala/honorees-2026.jpg'}
             alt="Graphic listing the 2026 Founder's Gala honorees, keynote speaker, and award categories"
             style={{ maxWidth: 520, width: '100%', margin: '24px auto 0', borderRadius: 4 }}
           />
@@ -204,10 +207,16 @@ export default function Gala() {
         <div className="wrap">
           <SectionHead eyebrow="Gala Gallery" title="Moments from past galas." />
           <div className="gallery-grid">
-            <PhotoPlaceholder aria="Photo from a past Founder's Gala" label="Gala Gallery" />
-            <PhotoPlaceholder aria="Photo from a past Founder's Gala" label="Gala Gallery" />
-            <PhotoPlaceholder aria="Photo from the 9th Annual Founder's Gala, 2023" label="2023 Gala" />
-            <PhotoPlaceholder aria="Photo from the 8th Annual Founder's Gala, 2022" label="2022 Gala" />
+            {galaPhotos.length > 0 ? (
+              galaPhotos.map((src) => <PhotoPlaceholder key={src} src={src} aria="Photo from a past Founder's Gala" />)
+            ) : (
+              <>
+              <PhotoPlaceholder aria="Photo from a past Founder's Gala" label="Gala Gallery" />
+              <PhotoPlaceholder aria="Photo from a past Founder's Gala" label="Gala Gallery" />
+              <PhotoPlaceholder aria="Photo from the 9th Annual Founder's Gala, 2023" label="2023 Gala" />
+              <PhotoPlaceholder aria="Photo from the 8th Annual Founder's Gala, 2022" label="2022 Gala" />
+              </>
+            )}
           </div>
         </div>
       </section>

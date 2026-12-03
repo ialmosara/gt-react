@@ -1,0 +1,151 @@
+{
+  "board": [
+    {
+      "name": "Dr. Brian Rothschild",
+      "title": "Chair, Board of Directors · Stevens Institute of Technology · New York"
+    },
+    {
+      "name": "Prof. Robin Cook",
+      "title": "Board Vice Chair · University of the District of Columbia · Washington, DC"
+    },
+    {
+      "name": "Dr. Shanté Bassett",
+      "title": "Board Treasurer · Rapha Mind & Body, LLC · Connecticut"
+    },
+    {
+      "name": "Mr. Jonathan Santos Ramos",
+      "title": "Board Secretary · Care For the Homeless NYC · New York"
+    },
+    {
+      "name": "Dr. Elvin T. Ramos",
+      "title": "Founder & Head of Global Network · De Anza College · California"
+    },
+    {
+      "name": "Dr. Jeffrey Acido",
+      "title": "Executive Director & Chief Institute Officer · University of Hawaii, Leeward CC · Hawaii",
+      "photo": "/images/uploads/people/jeffrey-acido.jpg"
+    },
+    {
+      "name": "Dr. Richard Zalman",
+      "title": "Chair of Commission, GT Foundation · Univ. of the District of Columbia · New Jersey"
+    },
+    {
+      "name": "Dr. Christian Aguiar",
+      "title": "University of the District of Columbia · Washington, DC",
+      "photo": "/images/uploads/people/christian-aguiar.jpg"
+    },
+    {
+      "name": "Ms. Coco-Nicole Banks",
+      "title": "Advanced Energy United · California"
+    },
+    {
+      "name": "Prof. Vivian Bejarin",
+      "title": "De Anza College · California"
+    },
+    {
+      "name": "Ms. Divina Grace Dayrit",
+      "title": "Ernst & Young · Maryland",
+      "photo": "/images/uploads/people/divina-grace-dayrit.jpg"
+    },
+    {
+      "name": "Ms. Nicole Trevena Flores",
+      "title": "Southeastern Community College · Arkansas"
+    },
+    {
+      "name": "Prof. Gary Greaves",
+      "title": "CUNY Guttman Community College · New York"
+    },
+    {
+      "name": "Ms. Jophrane Ligonde",
+      "title": "NYC Department of Education · New York"
+    },
+    {
+      "name": "Ms. Nadia Mundle",
+      "title": "Mundle's Income Tax & Accounting Services Corp. · New York"
+    },
+    {
+      "name": "Ms. Lydia Nylander",
+      "title": "Amalgamated Bank · Maryland"
+    },
+    {
+      "name": "Ms. Pepper Reed",
+      "title": "United States Tax Court · Washington, DC"
+    },
+    {
+      "name": "Ms. Hilda Risi",
+      "title": "Community Leader & Retired Teacher · New Jersey"
+    },
+    {
+      "name": "Mr. Map Shen",
+      "title": "Tradeweb · New York"
+    },
+    {
+      "name": "Ms. Carolyn Todd",
+      "title": "LaGuardia Community College, CUNY · New York",
+      "photo": "/images/uploads/people/carolyn-todd.jpg"
+    },
+    {
+      "name": "Ms. Lauren Tomlinson",
+      "title": "The New School University · New York",
+      "photo": "/images/uploads/people/lauren-tomlinson.jpg"
+    }
+  ],
+  "executive": [
+    {
+      "name": "Ms. Latosha Baldwin",
+      "title": "5th President & CEO · Maryland",
+      "photo": "/images/uploads/people/latosha-baldwin.jpg"
+    },
+    {
+      "name": "Haronid \"Yogi\" Javier",
+      "title": "Chief Operations Officer"
+    },
+    {
+      "name": "Clarissa Palomar",
+      "title": "Social Media Officer"
+    },
+    {
+      "name": "Lenora Easter, Esq., J.D.",
+      "title": "Chief Legal Counsel"
+    },
+    {
+      "name": "Daniel Zapien",
+      "title": "Director of Productions"
+    }
+  ],
+  "academyLeadership": [
+    {
+      "name": "Denica Kelly",
+      "title": "Chair"
+    },
+    {
+      "name": "Chantelle Etienne",
+      "title": "Co-Chair"
+    },
+    {
+      "name": "Dr. Marcela Murillo",
+      "title": "Co-Chair"
+    }
+  ],
+  "institute": [
+    {
+      "name": "Dr. Jeffrey Acido",
+      "title": "Executive Director & Chief Institute Officer",
+      "photo": "/images/uploads/people/jeffrey-acido.jpg"
+    },
+    {
+      "name": "Ms. Javette Johnson",
+      "title": "Ambassador"
+    },
+    {
+      "name": "Prof. Vivian Bejarin",
+      "title": "Ambassador"
+    }
+  ],
+  "foundation": [
+    {
+      "name": "Dr. Richard Zalman",
+      "title": "Chair of Commission, GT Foundation"
+    }
+  ]
+}

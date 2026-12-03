@@ -17,6 +17,7 @@ export default function Impact() {
         eyebrow="Our Impact"
         title="Impact you can measure, from students to communities."
         lede="Every number here traces back to a person — a student who enrolled, an alum who's now leading, a partner organization that opened a door. This is where that adds up."
+        photoSlot="headers.impact"
         photoLabel="Photo — GT students and alumni celebrating"
         photoAria="Global Tassels students and alumni celebrating together"
       />
@@ -48,7 +49,7 @@ export default function Impact() {
       <section id="students">
         <div className="wrap">
           <div className="split">
-            <PhotoPlaceholder aria="Current Global Tassels scholarship students in class" label="Photo — current scholars" />
+            <PhotoPlaceholder slot="impact.scholars" aria="Current Global Tassels scholarship students in class" label="Photo — current scholars" />
             <div>
               <p className="eyebrow">Students</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>
@@ -69,7 +70,7 @@ export default function Impact() {
       <section className="ecosystem" id="alumni">
         <div className="wrap">
           <div className="split reverse">
-            <PhotoPlaceholder aria="A Global Tassels alumnus mentoring current students" label="Photo — alumni mentorship" />
+            <PhotoPlaceholder slot="impact.alumni" aria="A Global Tassels alumnus mentoring current students" label="Photo — alumni mentorship" />
             <div>
               <p className="eyebrow">Alumni</p>
               <h2 style={{ marginTop: 10, fontSize: 'clamp(1.8rem,3vw,2.3rem)' }}>
@@ -131,7 +132,7 @@ export default function Impact() {
                 expected to become contributors to their own communities. Launched in 2025, the 360 Community Impact Project strengthens partnerships through student volunteerism and service at local nonprofits around the world — and the 2026–2030 strategic plan builds it out with a 360 Impact Commitment Dashboard.
               </p>
             </div>
-            <PhotoPlaceholder
+            <PhotoPlaceholder slot="impact.community"
               style={{ aspectRatio: '4/3' }}
               aria="Global Tassels students engaged in community service"
               label="Photo — community service day"

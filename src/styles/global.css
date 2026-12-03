@@ -1772,3 +1772,18 @@ footer.site-footer {
   background: var(--gold-100);
   color: var(--gold-700);
 }
+
+/* ============ UPLOADED PHOTOS ============ */
+.photo.has-image::before {
+  display: none;
+}
+.photo img {
+  display: block;
+}
+.hero-photo.has-image {
+  background: linear-gradient(100deg, rgba(24, 10, 50, 0.86) 10%, rgba(36, 17, 72, 0.55) 55%, rgba(140, 106, 34, 0.35) 100%),
+    var(--hero-image) center / cover no-repeat;
+}
+.hero-photo.has-image::before {
+  display: none;
+}

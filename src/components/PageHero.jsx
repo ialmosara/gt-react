@@ -5,10 +5,10 @@ import PhotoPlaceholder from './PhotoPlaceholder.jsx';
  * Ecosystem detail pages, Where We Work, a country page, Leadership).
  * Distinct from the full-bleed homepage hero, which stays unique to Home.
  */
-export default function PageHero({ eyebrow, title, lede, photoLabel, photoAria }) {
+export default function PageHero({ eyebrow, title, lede, photoLabel, photoAria, photoSlot }) {
   return (
     <section className="page-hero">
-      <PhotoPlaceholder className="page-hero-photo" label={photoLabel} aria={photoAria} />
+      <PhotoPlaceholder className="page-hero-photo" slot={photoSlot} label={photoLabel} aria={photoAria} />
       <div className="wrap page-hero-inner">
         {eyebrow && <p className="eyebrow on-dark">{eyebrow}</p>}
         <h1>{title}</h1>
